@@ -23,8 +23,6 @@ public class ShooterSubsystem extends SubsystemBase{
 
     private double targetSetpoint = 0;;
 
-    public double inputShootVelocity = 0;
-
     public ShooterSubsystem(){
         kShooterMax = new SparkMax(ShooterConstants.kShooterCANID, MotorType.kBrushless);
         kFollowerMax = new SparkMax(ShooterConstants.kShooterFollowerCANID, MotorType.kBrushless);
@@ -76,9 +74,8 @@ public class ShooterSubsystem extends SubsystemBase{
 
     @Override
     public void periodic() {
-        inputShootVelocity = SmartDashboard.getNumber("Input ShooterRPM", 0.0);
-        SmartDashboard.putNumber("Shooter Target Velocity", targetSetpoint);
-        SmartDashboard.putNumber("Shooter VelocityRPM", kShooterMax.getEncoder().getVelocity());
-        kShooterController.setSetpoint(targetSetpoint, ControlType.kVelocity);
+        // SmartDashboard.putNumber("Shooter Target Velocity", targetSetpoint);
+        // SmartDashboard.putNumber("Shooter VelocityRPM", kShooterMax.getEncoder().getVelocity());
+        // kShooterController.setSetpoint(targetSetpoint, ControlType.kVelocity);
     }
 }

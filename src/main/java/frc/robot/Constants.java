@@ -47,12 +47,17 @@ public final class Constants {
 
         public static final double kIntakePositionDeadband = 1;
 
+        public static final double kS = 0;
+        public static final double kV = 0;
+        public static final double kG = 3.5;
 
-        public static final double kIntakeInitialPosition = 1;
-        public static final double kIntakeFinalPosition = 102;
+
+        public static final double kIntakeInitialPosition = 0;
+        public static final double kIntakeFinalPosition = 115;
 
         public static final double indexerSpeed = 0.8;
         public static final double intakeSpeed = 0.75;
+        public static final double indexerUnjamSpeed = -0.3;
         public static final double intakeRollerAgitationSpeed = 0.3;
     }
   }

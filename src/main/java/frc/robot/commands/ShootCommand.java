@@ -12,7 +12,11 @@ public class ShootCommand extends Command{
     private double shootSpeed;
     private boolean stow;
 
-    public ShootCommand(ShooterSubsystem shooterSubsystem, IntakeSubsystem intakeSubsystem, double shootSpeed, boolean stowIntake) {
+    public ShootCommand(ShooterSubsystem shooterSubsystem, 
+        IntakeSubsystem intakeSubsystem, 
+        double shootSpeed, 
+        boolean stowIntake) {
+            
         this.shooterSubsystem = shooterSubsystem;
         this.intakeSubsystem = intakeSubsystem;
         this.shootSpeed = shootSpeed;

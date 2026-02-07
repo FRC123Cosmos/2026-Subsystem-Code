@@ -38,8 +38,6 @@ public class RobotContainer {
     //   ));
     controllerOne.a().onTrue(new InstantCommand(() -> intake.setIntakePosition(45)));
     controllerOne.b().onTrue(new InstantCommand(() -> intake.setIntakePosition(90)));
-    controllerOne.x().onTrue(new InstantCommand(() -> shooter.setShooterVelocity(3000), shooter)).
-      onFalse(new InstantCommand(() -> shooter.setShooterVelocity(0), shooter));
     controllerOne.y().onTrue(new InstantCommand(() -> intake.setIntakePosition(10)));
   }
 
@@ -70,7 +68,6 @@ public class RobotContainer {
 
 
   public Command getAutonomousCommand() {
-
     return null;
   }
 

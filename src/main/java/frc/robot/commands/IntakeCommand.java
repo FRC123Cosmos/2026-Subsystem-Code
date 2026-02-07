@@ -16,37 +16,39 @@ public class IntakeCommand extends Command{
     public IntakeCommand(IntakeSubsystem intakeSubsystem, boolean isOscillating) {
         this.intakeSubsystem = intakeSubsystem;
         this.isOscillating = isOscillating;
-        this.targetPosition = IntakeConstants.kIntakeFinalPosition;
+        this.targetPosition = IntakeConstants.kIntakeFinalPosition - 5;
         addRequirements(intakeSubsystem);
     }
 
     @Override
     public void initialize() {
-        // intakeSubsystem.setIntakePosition(targetPosition);
+        intakeSubsystem.setIntakePosition(targetPosition);
     }
 
     @Override
     public void execute() {
         intakeSubsystem.setIntakeRoller(IntakeConstants.intakeSpeed);
+        intakeSubsystem.setIndexer(IntakeConstants.indexerSpeed);
 
-        // if (isOscillating) {
-        //     boolean atPos = intakeSubsystem.intakeAtPosition();
+        if (isOscillating) {
+            boolean atPos = intakeSubsystem.intakeAtPosition();
 
-        //     if (atPos && !wasAtPosition) {
-        //         oscillateHigh = !oscillateHigh;
+            if (atPos && !wasAtPosition) {
+                oscillateHigh = !oscillateHigh;
 
-        //         targetPosition = oscillateHigh ? 
-        //             IntakeConstants.kIntakeFinalPosition: IntakeConstants.kIntakeFinalPosition - 3;
+                targetPosition = oscillateHigh ? 
+                    IntakeConstants.kIntakeFinalPosition - 5: IntakeConstants.kIntakeFinalPosition - 10;
                 
-        //         intakeSubsystem.setIntakePosition(targetPosition);
-        //     }
+                intakeSubsystem.setIntakePosition(targetPosition);
+            }
 
-        //     wasAtPosition = atPos;
-        // }
+            wasAtPosition = atPos;
+        }
     }
 
     @Override
     public void end(boolean canceled) {
         intakeSubsystem.setIntakeRoller(0.0);
+        intakeSubsystem.setIndexer(0.0);
     }
 }
